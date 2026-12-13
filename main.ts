@@ -13,7 +13,11 @@ function codePoints(text: string): number {
 }
 
 function validate(text: string): string {
-  const trimmed = text.trim();
+  // Collapse any run of whitespace to single spaces so the line stays clean
+  // however it was typed, then trim the ends.
+  const trimmed = text.replace(/\s+/g, " ").trim();
+  const words = trimmed === "" ? 0 : trimmed.split(" ").length;
+  if (words < 3) throw new Error("entry needs at least three words");
   if (trimmed.length === 0) throw new Error("entry must not be blank");
   if (trimmed.includes("\n") || trimmed.includes("\r")) {
     throw new Error("entry must be a single line");
